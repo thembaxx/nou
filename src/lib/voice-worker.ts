@@ -71,7 +71,7 @@ async function prepare(id: number, voice: VoiceId) {
       AutoTokenizer.from_pretrained(MODEL_ID, { revision: MODEL_REVISION }),
     ]);
     // Transformers types the factory result as the base model, although this factory is the style-TTS subclass.
-    engine = new KokoroTTS(model as unknown as ConstructorParameters<typeof KokoroTTS>[0], tokenizer);
+    engine = new KokoroTTS(model as unknown as ConstructorParameters<typeof KokoroTTS>[0], tokenizer as unknown as ConstructorParameters<typeof KokoroTTS>[1]);
   }
   const definition = voiceById(voice);
   const url = new URL(`/voices/styles/${definition.model}.bin`, self.location.origin).href;
